@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#35232E">
+<meta name="theme-color" content="#2A1A23">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Gefühlsraum">
@@ -13,9 +13,9 @@
 <style>
 /* Aubergine-Palette: dunkler Grund wie der Anzug, Flieder als Leuchtfarbe, Knospen-Gelbgrün für Achtsamkeit */
 :root{
-  --bg:#35232E; --surface:#43303B; --surface-2:#523A48; --ink:#F4ECEF; --muted:#C7B5BF; --line:#5E4553;
-  --accent:#D9BADB; --accent-soft:#5A3E55; --accent-ink:#2E1E28;
-  --warm:#E6C2DE; --warm-soft:#5B3D52; --calm:#D2D283; --calm-soft:#4A4732; --danger:#F3AA9C;
+  --bg:#2A1A23; --surface:#3D2735; --surface-2:#4A3141; --ink:#F4EBEF; --muted:#C4B0BC; --line:#56394A;
+  --accent:#E0B2E3; --accent-soft:#52304E; --accent-ink:#2A1A23;
+  --warm:#E8BCDF; --warm-soft:#53304B; --calm:#D8D877; --calm-soft:#403E25; --danger:#F3AA9C;
   --display:"Newsreader", Georgia, "Times New Roman", serif;
   --body:"Figtree", -apple-system, "Segoe UI", Roboto, sans-serif;
   --r:14px; color-scheme:dark;
@@ -134,7 +134,7 @@ audio{width:100%;margin-top:8px}
 .ldots i.past{background:var(--accent);opacity:.5}
 .lstage{flex:1;display:flex;min-height:56vh}
 .lcard{flex:1;border-radius:28px;background:var(--surface);padding:34px 28px;display:flex;flex-direction:column;justify-content:center;gap:18px;animation:lrise .45s ease-out}
-.lcard .eyebrow{color:var(--accent)}
+.lcard .eyebrow{color:var(--accent);font-size:.85rem;letter-spacing:.06em}
 .lcard h2{font-size:2rem;line-height:1.12}
 .lcard p{font-size:1.13rem;line-height:1.75;max-width:36ch;white-space:pre-line}
 .lcard.lead p{font-family:var(--display);font-size:1.4rem;line-height:1.5}
@@ -505,7 +505,7 @@ function lessonCards(t){
  cards.push(`<div class="lcard lead"><span class="eyebrow">Ankommen</span><h2>${esc(t.title)}</h2>${t.intro?`<p>${esc(t.intro)}</p>`:""}</div>`);
  const mid=Math.floor((parts.length-1)/2);
  parts.forEach((x,i)=>{
-  cards.push(`<div class="lcard"><span class="eyebrow">${i+1}. Gedanke</span>${x.h?`<h2>${esc(x.h)}</h2>`:""}${x.paras.map(pp=>`<p>${esc(pp)}</p>`).join("")}</div>`);
+  cards.push(`<div class="lcard">${x.h?`<h2>${esc(x.h)}</h2>`:""}${x.paras.map(pp=>`<p>${esc(pp)}</p>`).join("")}</div>`);
   if(i===mid&&parts.length>1)cards.push(`<div class="lcard breath"><div class="orb" aria-hidden="true"></div><p>Atme einmal tief ein und wieder aus, bevor du weiterliest.</p></div>`);
  });
  cards.push(`<div class="lcard key"><span class="eyebrow">Zum Mitnehmen</span>${t.key_sentence?`<blockquote>${esc(t.key_sentence)}</blockquote>`:""}
