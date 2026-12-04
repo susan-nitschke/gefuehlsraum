@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2A1A23">
+<meta name="theme-color" content="#35232E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Gefühlsraum">
@@ -13,9 +13,9 @@
 <style>
 /* Aubergine-Palette: dunkler Grund wie der Anzug, Flieder als Leuchtfarbe, Knospen-Gelbgrün für Achtsamkeit */
 :root{
-  --bg:#2A1A23; --surface:#36232E; --surface-2:#452D3B; --ink:#F1E9EC; --muted:#BCA9B4; --line:#4F3745;
-  --accent:#D4B3D6; --accent-soft:#4B3048; --accent-ink:#2A1A23;
-  --warm:#E2BBDA; --warm-soft:#4D2F44; --calm:#CDCD7C; --calm-soft:#3C3A27; --danger:#F0A495;
+  --bg:#35232E; --surface:#43303B; --surface-2:#523A48; --ink:#F4ECEF; --muted:#C7B5BF; --line:#5E4553;
+  --accent:#D9BADB; --accent-soft:#5A3E55; --accent-ink:#2E1E28;
+  --warm:#E6C2DE; --warm-soft:#5B3D52; --calm:#D2D283; --calm-soft:#4A4732; --danger:#F3AA9C;
   --display:"Newsreader", Georgia, "Times New Roman", serif;
   --body:"Figtree", -apple-system, "Segoe UI", Roboto, sans-serif;
   --r:14px; color-scheme:dark;
@@ -114,6 +114,41 @@ audio{width:100%;margin-top:8px}
 .lesson .lead{font-family:var(--display);font-size:1.2rem;line-height:1.45}
 .lesson h2{font-size:1.25rem;margin-top:6px}
 .lesson p{line-height:1.65;white-space:pre-line}
+/* Lernen in Karten */
+.units{display:flex;flex-direction:column;gap:14px}
+.unit{position:relative;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:end;text-align:left;width:100%;border:0;border-radius:22px;padding:22px 22px 20px;cursor:pointer;font:inherit;color:var(--ink);background:var(--surface);overflow:hidden}
+.unit::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:var(--glow);opacity:.6;pointer-events:none}
+.unit.l{--glow:var(--accent-soft)} .unit.b{--glow:var(--calm-soft)}
+.unit h2{font-size:1.4rem;line-height:1.15;grid-column:1/-1;position:relative;z-index:1}
+.unit .umeta{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:.85rem;position:relative;z-index:1;flex-wrap:wrap}
+.unit .umeta i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.unit .go{position:relative;z-index:1;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:1.1rem}
+.unit.done .go{background:var(--calm)}
+.utag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--calm-soft);color:var(--calm);position:relative;z-index:1;justify-self:start}
+.lessonv{display:flex;flex-direction:column;gap:16px;min-height:calc(100vh - 220px)}
+.lbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lclose{border:0;background:var(--surface);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+.ldots{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center}
+.ldots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .3s}
+.ldots i.on{background:var(--accent);width:22px;border-radius:999px}
+.ldots i.past{background:var(--accent);opacity:.5}
+.lstage{flex:1;display:flex;min-height:56vh}
+.lcard{flex:1;border-radius:28px;background:var(--surface);padding:34px 28px;display:flex;flex-direction:column;justify-content:center;gap:18px;animation:lrise .45s ease-out}
+.lcard .eyebrow{color:var(--accent)}
+.lcard h2{font-size:2rem;line-height:1.12}
+.lcard p{font-size:1.13rem;line-height:1.75;max-width:36ch;white-space:pre-line}
+.lcard.lead p{font-family:var(--display);font-size:1.4rem;line-height:1.5}
+.lcard.breath{align-items:center;text-align:center;background:var(--accent-soft)}
+.lcard.breath p{font-family:var(--display);font-style:italic;font-size:1.35rem;max-width:22ch}
+.orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--accent),transparent 70%);box-shadow:0 0 60px var(--accent-soft)}
+.lcard.key{background:var(--calm-soft)}
+.lcard.key .eyebrow{color:var(--calm)}
+.lcard.key blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:1.65rem;line-height:1.35}
+.lnav{display:flex;justify-content:space-between;gap:12px}
+@keyframes lrise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){.orb{animation:obreathe 8s ease-in-out infinite}@keyframes obreathe{0%,100%{transform:scale(.7)}50%{transform:scale(1.15)}}}
+@media (prefers-reduced-motion:reduce){.lcard{animation:none}}
+@media (max-width:420px){.lcard{padding:28px 22px}.lcard h2{font-size:1.7rem}}
 .keynote{background:var(--warm-soft);border-radius:var(--r);padding:16px 18px;font-family:var(--display);font-style:italic;font-size:1.2rem;line-height:1.4}
 .keynote .eyebrow{font-style:normal;font-family:var(--body);display:block;margin-bottom:6px}
 .chat{display:flex;flex-direction:column;gap:8px}
@@ -355,7 +390,7 @@ async function vHome(){
  const d=new Date();
  const notices=[];
  if(nMsg)notices.push(`<button class="listbtn" data-go="chat"><span class="mic warm">${IC.chat}</span><span><span class="sans">Neue Nachricht von Susan</span><span class="small muted" style="display:block">${nMsg} ungelesen</span></span><span class="chev">${IC.chev}</span></button>`);
- if(newUnits.length)notices.push(`<button class="listbtn" data-unit="${newUnits[0].id}"><span class="mic">${IC.book}</span><span><span class="sans">Neue Theorieeinheit</span><span class="small muted" style="display:block">${esc(newUnits[0].title)}${newUnits[0].minutes?` · ${newUnits[0].minutes} Min. Lesezeit`:""}</span></span><span class="chev">${IC.chev}</span></button>`);
+ if(newUnits.length)notices.push(`<button class="listbtn" data-unit="${newUnits[0].id}"><span class="mic">${IC.book}</span><span><span class="sans">Neue Theorieeinheit</span><span class="small muted" style="display:block">${esc(newUnits[0].title)}</span></span><span class="chev">${IC.chev}</span></button>`);
  return `<div class="view stack">
   <p class="eyebrow">${DAYS[d.getDay()]}, ${d.getDate()}. ${MONTHS[d.getMonth()]}</p>
   <h1>Hallo ${esc(me.display_name||"")}, wie fühlst du dich gerade?</h1>
@@ -456,24 +491,48 @@ function parseBody(body){
  if(cur.h||cur.p.join("").trim())parts.push(cur);
  return parts.map(x=>`${x.h?`<h2>${esc(x.h)}</h2>`:""}${x.p.join("\n").split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join("")}`).join("");
 }
+function parseParts(body){
+ const parts=[];let cur={h:"",p:[]};
+ String(body||"").split("\n").forEach(line=>{
+  if(/^\s*##/.test(line)){if(cur.h||cur.p.join("").trim())parts.push(cur);cur={h:line.replace(/^\s*##\s*/,""),p:[]}}
+  else cur.p.push(line);
+ });
+ if(cur.h||cur.p.join("").trim())parts.push(cur);
+ return parts.map(x=>({h:x.h,paras:x.p.join("\n").split(/\n\s*\n/).map(t=>t.trim()).filter(Boolean)})).filter(x=>x.h||x.paras.length);
+}
+function lessonCards(t){
+ const parts=parseParts(t.body), cards=[];
+ cards.push(`<div class="lcard lead"><span class="eyebrow">Ankommen</span><h2>${esc(t.title)}</h2>${t.intro?`<p>${esc(t.intro)}</p>`:""}</div>`);
+ const mid=Math.floor((parts.length-1)/2);
+ parts.forEach((x,i)=>{
+  cards.push(`<div class="lcard"><span class="eyebrow">${i+1}. Gedanke</span>${x.h?`<h2>${esc(x.h)}</h2>`:""}${x.paras.map(pp=>`<p>${esc(pp)}</p>`).join("")}</div>`);
+  if(i===mid&&parts.length>1)cards.push(`<div class="lcard breath"><div class="orb" aria-hidden="true"></div><p>Atme einmal tief ein und wieder aus, bevor du weiterliest.</p></div>`);
+ });
+ cards.push(`<div class="lcard key"><span class="eyebrow">Zum Mitnehmen</span>${t.key_sentence?`<blockquote>${esc(t.key_sentence)}</blockquote>`:""}
+  <label for="refl">Was nimmst du mit?<span class="hint">Ein Satz reicht. Tipp auf das Mikrofon der Tastatur, wenn du lieber sprichst.</span><textarea id="refl"></textarea></label>
+  <div class="row"><button class="btn" id="l-send">${IC.send} An Susan schicken</button></div></div>`);
+ return cards;
+}
 async function vLearn(){
  if(sub&&sub.startsWith("u:")){
   const id=sub.slice(2);
-  const [{data:t,error},reads]=await Promise.all([sb.from("theory_units").select("*").eq("id",id).single(),q(sb.from("theory_reads").select("unit_id").eq("user_id",me.id).eq("unit_id",id))]);
+  const {data:t,error}=await sb.from("theory_units").select("*").eq("id",id).single();
   if(error)throw error;
-  const read=reads.length>0;
-  return `<div class="view stack"><button class="btn ghost" data-sub="" style="align-self:flex-start">← Alle Einheiten</button>
-   <article class="lesson"><span class="eyebrow">Theorie${t.minutes?` · ${t.minutes} Min. Lesezeit`:""}</span><h1>${esc(t.title)}</h1>
-   ${t.intro?`<p class="lead">${esc(t.intro)}</p>`:""}${parseBody(t.body)}
-   ${t.key_sentence?`<div class="keynote"><span class="eyebrow">Merksatz</span>${esc(t.key_sentence)}</div>`:""}</article>
-   <div class="row"><button class="btn ${read?"":"primary"}" data-read="${t.id}" data-isread="${read?1:0}">${IC.check} ${read?"Gelesen":"Als gelesen markieren"}</button>
-   <button class="btn" data-ask="${esc(t.title)}">${IC.chat} Frage dazu stellen</button></div></div>`;
+  const cards=lessonCards(t);
+  return `<div class="view lessonv" id="lesson" data-lesson="${t.id}" data-title="${esc(t.title)}" data-step="0">
+   <div class="lbar"><button class="lclose" data-sub="" aria-label="Zurück zu allen Einheiten">×</button>
+    <div class="ldots" id="ldots">${cards.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("")}</div><span style="width:40px"></span></div>
+   <div class="lstage" id="lstage">${cards.map((c,i)=>`<div class="lwrap" data-card="${i}" ${i?"hidden":""} style="flex:1;display:flex">${c}</div>`).join("")}</div>
+   <div class="lnav"><button class="btn ghost" id="l-prev" disabled>Zurück</button><button class="btn primary" id="l-next">Weiter</button><button class="btn primary" id="l-fin" hidden>${IC.check} Fertig</button></div>
+   <p class="small muted" style="text-align:center">Du kannst auch wischen.</p></div>`;
  }
  let body="";
  if(learnTab==="theory"){
-  const [units,reads]=await Promise.all([q(sb.from("theory_units").select("id,title,minutes").order("created_at",{ascending:false})),q(sb.from("theory_reads").select("unit_id").eq("user_id",me.id))]);
+  const [units,reads]=await Promise.all([q(sb.from("theory_units").select("id,title,intro,body,key_sentence").order("created_at",{ascending:false})),q(sb.from("theory_reads").select("unit_id").eq("user_id",me.id))]);
   const rs=new Set(reads.map(x=>x.unit_id));
-  body=`<p class="muted">Kurze Einheiten zum Nachlesen, passend zu dem, was wir im Training besprechen.</p><div class="card">${units.map(t=>`<button class="listbtn" data-unit="${t.id}"><span class="mic ${rs.has(t.id)?"calm":""}">${rs.has(t.id)?IC.check:IC.book}</span><span style="min-width:0"><span class="sans" style="display:block">${esc(t.title)}</span><span class="small muted">${t.minutes?t.minutes+" Min. Lesezeit · ":""}${rs.has(t.id)?"gelesen":"neu"}</span></span><span class="chev">${IC.chev}</span></button>`).join("")||'<p class="empty">Susan hat noch keine Einheiten freigegeben.</p>'}</div>`;
+  body=`<p class="muted">Kleine Gedanken für dein Gefühlstraining. Nimm dir einen, wenn du Ruhe hast.</p><div class="units">${units.map((t,i)=>{const n=lessonCards(t).length;const r=rs.has(t.id);
+   return `<button class="unit ${i%2?"b":"l"} ${r?"done":""}" data-unit="${t.id}"><span class="utag">${r?"gelesen":"neu"}</span><h2>${esc(t.title)}</h2>
+   <span class="umeta">${Array.from({length:Math.min(n,10)},()=>"<i></i>").join("")}<span>&nbsp;${n} Karten</span></span><span class="go" aria-hidden="true">${r?"✓":"→"}</span></button>`}).join("")||'<p class="empty">Susan hat noch keine Einheiten freigegeben.</p>'}</div>`;
  }
  if(learnTab==="media"){
   const media=await q(sb.from("media").select("*").order("created_at",{ascending:false}));
@@ -603,6 +662,23 @@ function bind(){
  app.querySelectorAll("[data-unit]").forEach(b=>b.onclick=()=>{view="learn";sub="u:"+b.dataset.unit;render();window.scrollTo(0,0)});
  app.querySelectorAll("[data-client]").forEach(b=>{if(b.tagName==="BUTTON")b.onclick=()=>{coachClient=b.dataset.client;weekOff=0;view="client";sub="feel";render();window.scrollTo(0,0)}});
  app.querySelectorAll("[data-thread]").forEach(b=>b.onclick=()=>{thread=b.dataset.thread;view="inbox";sub=null;render()});
+ const lv=document.getElementById("lesson");
+ if(lv){
+  const wraps=[...lv.querySelectorAll("[data-card]")], dots=[...lv.querySelectorAll("#ldots i")];
+  const prev=document.getElementById("l-prev"), next=document.getElementById("l-next"), fin=document.getElementById("l-fin");
+  const show=i=>{i=Math.max(0,Math.min(wraps.length-1,i));lv.dataset.step=i;
+   wraps.forEach((w,k)=>w.hidden=k!==i);dots.forEach((d,k)=>d.className=k===i?"on":k<i?"past":"");
+   prev.disabled=i===0;const last=i===wraps.length-1;next.hidden=last;fin.hidden=!last;window.scrollTo(0,0)};
+  prev.onclick=()=>show(+lv.dataset.step-1);next.onclick=()=>show(+lv.dataset.step+1);
+  fin.onclick=async()=>{fin.disabled=true;await sb.from("theory_reads").upsert({user_id:me.id,unit_id:lv.dataset.lesson},{onConflict:"user_id,unit_id"});toast("Schön, dass du dir Zeit genommen hast");sub=null;render();window.scrollTo(0,0)};
+  const send=document.getElementById("l-send");
+  send.onclick=async()=>{const txt=document.getElementById("refl").value.trim();if(!txt){toast("Schreib zuerst ein paar Worte.");return}
+   send.disabled=true;const {error}=await sb.from("messages").insert({client_id:me.id,body:`Zu „${lv.dataset.title}“: ${txt}`});
+   send.disabled=false;if(error){toast(friendlyError(error));return}document.getElementById("refl").value="";toast("An Susan geschickt")};
+  let x0=null;const st=document.getElementById("lstage");
+  st.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+  st.addEventListener("touchend",e=>{if(x0===null||e.target.tagName==="TEXTAREA"){x0=null;return}const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;show(+lv.dataset.step+(dx<0?1:-1))});
+ }
  app.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>{draft=`Zu „${b.dataset.ask}“: `;go("chat")});
  app.querySelectorAll("[data-hw]").forEach(c=>c.onchange=async()=>{
   const {error}=await sb.from("homework").update({done:c.checked}).eq("id",c.dataset.hw);
